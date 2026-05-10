@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Pathfinder-AI — Your AI-powered career companion. Personalized career guidance, job matching, and skill development."/>
+  <title>Pathfinder-AI — Your AI Career Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     TOAST CONTAINER
+══════════════════════════════════════════ -->
+<div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- NAVBAR -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" onclick="showPage('page-home');return false;" aria-label="Pathfinder AI Home">
+        Pathfinder<span>AI</span>
+      </a>
+      <div class="nav-links" id="nav-links" role="menubar">
+        <a href="#hero-sec"        role="menuitem" onclick="smoothScroll('hero-sec');return false;">Home</a>
+        <a href="#reasons-sec"     role="menuitem" onclick="smoothScroll('reasons-sec');return false;">Why Us</a>
+        <a href="#how-it-works-sec" role="menuitem" onclick="smoothScroll('how-it-works-sec');return false;">How It Works</a>
+        <a href="#features-sec"    role="menuitem" onclick="smoothScroll('features-sec');return false;">Features</a>
+        <a href="#" class="nav-cta" role="menuitem" onclick="showPage('page-auth');return false;">Login / Signup</a>
+      </div>
+      <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- Mobile menu panel -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <a href="#hero-sec"         onclick="smoothScroll('hero-sec');closeMobileNav();return false;">Home</a>
+      <a href="#reasons-sec"      onclick="smoothScroll('reasons-sec');closeMobileNav();return false;">Why Us</a>
+      <a href="#how-it-works-sec" onclick="smoothScroll('how-it-works-sec');closeMobileNav();return false;">How It Works</a>
+      <a href="#features-sec"     onclick="smoothScroll('features-sec');closeMobileNav();return false;">Features</a>
+      <a href="#" class="mobile-cta" onclick="showPage('page-auth');closeMobileNav();return false;">Get Started Free →</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero-sec" class="hero" aria-label="Hero section">
+    <div class="hero-orbs" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="hero-grid-overlay" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        Powered by Artificial Intelligence
+      </div>
+      <h1 class="hero-title">
+        Your AI Career<br/><span class="gradient-text">Companion</span>
+      </h1>
+      <p class="hero-desc">
+        Empowering students to find their purpose and job seekers to land their dream role —
+        all with the intelligence of modern AI.
+      </p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="showPage('page-auth')" aria-label="Get started for free">
+          Get Started Free
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        </button>
+        <button class="btn-outline" onclick="smoothScroll('how-it-works-sec')">See How It Works</button>
+      </div>
+      <div class="hero-stats" role="list" aria-label="Key statistics">
+        <div class="stat-item" role="listitem">
+          <span class="stat-num counter" data-target="10000">0</span>
+          <span class="stat-lbl">Active Users</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item" role="listitem">
+          <span class="stat-num counter" data-target="92" data-suffix="%">0%</span>
+          <span class="stat-lbl">Success Rate</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item" role="listitem">
+          <span class="stat-num counter" data-target="500" data-suffix="+">0+</span>
+          <span class="stat-lbl">Career Paths</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat-item" role="listitem">
+          <span class="stat-num counter" data-target="50000">0</span>
+          <span class="stat-lbl">Jobs Matched</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating cards -->
+    <div class="hero-floating-cards" aria-hidden="true">
+      <div class="float-card float-card-1">
+        <span class="fc-icon">🎯</span>
+        <div><div class="fc-label">Match Rate</div><div class="fc-value">92%</div></div>
+      </div>
+      <div class="float-card float-card-2">
+        <span class="fc-icon">🤖</span>
+        <div><div class="fc-label">AI Powered</div><div class="fc-value">Live</div></div>
+      </div>
+      <div class="float-card float-card-3">
+        <span class="fc-icon">📈</span>
+        <div><div class="fc-label">Growth</div><div class="fc-value">+200%</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="reasons-sec" class="section bg-surface2" aria-labelledby="reasons-heading">
+    <div class="section-inner">
+      <div class="section-head center">
+        <div class="section-label">The Problem</div>
+        <h2 class="section-title" id="reasons-heading">You Deserve Better <span class="gradient-text">Guidance</span></h2>
+        <p class="section-sub">Most career tools are outdated, generic, or overwhelming. Pathfinder-AI was built to fix that.</p>
+      </div>
+      <div class="reasons-grid">
+        <div class="reason-card reason-student fade-in">
+          <div class="reason-tag tag-student">🎓 Students</div>
+          <h3>Lost in a Sea of Options</h3>
+          <p>With hundreds of career paths to choose from, most students feel overwhelmed. Generic advice doesn't match your unique skills and passions. Pathfinder-AI maps a personalized journey — just for you.</p>
+          <ul class="reason-list">
+            <li><span class="arrow accent-arrow" aria-hidden="true">→</span> No clear direction after graduation</li>
+            <li><span class="arrow accent-arrow" aria-hidden="true">→</span> Unsure which skills to build</li>
+            <li><span class="arrow accent-arrow" aria-hidden="true">→</span> No mentor or career roadmap</li>
+          </ul>
+        </div>
+        <div class="reason-card reason-jobseeker fade-in">
+          <div class="reason-tag tag-jobseeker">💼 Job Seekers</div>
+          <h3>Applying Blind, Hoping for the Best</h3>
+          <p>Sending hundreds of applications with no results is exhausting. Most job boards aren't intelligent — they don't match your actual skills. Pathfinder-AI uses smart matching so your effort finally converts.</p>
+          <ul class="reason-list">
+            <li><span class="arrow pink-arrow" aria-hidden="true">→</span> Hundreds of apps, zero callbacks</li>
+            <li><span class="arrow pink-arrow" aria-hidden="true">→</span> Skills don't match job descriptions</li>
+            <li><span class="arrow pink-arrow" aria-hidden="true">→</span> No way to track progress</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works-sec" class="section" aria-labelledby="hiw-heading">
+    <div class="section-inner">
+      <div class="section-head center">
+        <div class="section-label">Process</div>
+        <h2 class="section-title" id="hiw-heading">From Sign-Up to <span class="gradient-text">Success</span></h2>
+        <p class="section-sub">Five simple steps to unlock your personalized career journey.</p>
+      </div>
+      <div class="steps-row" role="list">
+        <div class="step-item fade-in" role="listitem">
+          <div class="step-num step-active" aria-label="Step 1">01</div>
+          <h3>Create Account</h3>
+          <p>Sign up free in under a minute. No credit card needed.</p>
+        </div>
+        <div class="step-connector" aria-hidden="true">→</div>
+        <div class="step-item fade-in" role="listitem">
+          <div class="step-num step-active" aria-label="Step 2">02</div>
+          <h3>Choose Your Role</h3>
+          <p>Tell us if you're a student or job seeker. We tailor everything.</p>
+        </div>
+        <div class="step-connector" aria-hidden="true">→</div>
+        <div class="step-item fade-in" role="listitem">
+          <div class="step-num step-active" aria-label="Step 3">03</div>
+          <h3>Build Profile</h3>
+          <p>Fill in your skills, goals, and experience for precise matching.</p>
+        </div>
+        <div class="step-connector" aria-hidden="true">→</div>
+        <div class="step-item fade-in" role="listitem">
+          <div class="step-num step-active" aria-label="Step 4">04</div>
+          <h3>Get AI Guidance</h3>
+          <p>Your personalized dashboard with career suggestions goes live instantly.</p>
+        </div>
+        <div class="step-connector" aria-hidden="true">→</div>
+        <div class="step-item fade-in" role="listitem">
+          <div class="step-num step-active" aria-label="Step 5">05</div>
+          <h3>Track Progress</h3>
+          <p>Monitor skills, applications, and growth — all in one dashboard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features-sec" class="section bg-surface2" aria-labelledby="features-heading">
+    <div class="section-inner">
+      <div class="section-head center">
+        <div class="section-label">Features</div>
+        <h2 class="section-title" id="features-heading">Everything You <span class="gradient-text">Need</span></h2>
+        <p class="section-sub">A complete AI-powered toolkit for students and professionals.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card fade-in"><div class="feature-icon-wrap icon-purple">🤖</div><h3>AI Career Assistant</h3><p>Chat with a real AI that understands your goals and gives actionable career advice — powered by Claude.</p></div>
+        <div class="feature-card fade-in"><div class="feature-icon-wrap icon-pink">🎯</div><h3>Smart Job Matching</h3><p>AI-powered job recommendations calibrated to your skills, experience level, and desired role.</p></div>
+        <div class="feature-card fade-in"><div class="feature-icon-wrap icon-green">📈</div><h3>Skill Tracking</h3><p>Visualize your skill progression and get smart recommendations on what to learn next.</p></div>
+        <div class="feature-card fade-in"><div class="feature-icon-wrap icon-blue">🎓</div><h3>University Finder</h3><p>Discover local and global universities and degree programs that align with your career goals.</p></div>
+        <div class="feature-card fade-in"><div class="feature-icon-wrap icon-orange">🗺️</div><h3>Career Roadmaps</h3><p>Step-by-step personalized roadmaps from where you are to where you want to be.</p></div>
+        <div class="feature-card fade-in"><div class="feature-icon-wrap icon-teal">📊</div><h3>Progress Dashboard</h3><p>One beautiful dashboard to track everything — applications, skills, career progress, and goals.</p></div>
+        <div class="feature-card fade-in"><div class="feature-icon-wrap icon-purple">🔗</div><h3>LinkedIn Integration</h3><p>Browse curated LinkedIn job listings matched to your profile without leaving the platform.</p></div>
+        <div class="feature-card fade-in"><div class="feature-icon-wrap icon-pink">🌍</div><h3>Remote Jobs</h3><p>Discover remote work opportunities from top global companies matched to your skill set.</p></div>
+        <div class="feature-card fade-in"><div class="feature-icon-wrap icon-green">📄</div><h3>Resume Analyzer</h3><p>Upload your CV and get AI-powered feedback with specific improvement suggestions instantly.</p></div>
+        <div class="feature-card fade-in"><div class="feature-icon-wrap icon-blue">🔮</div><h3>Future Skills</h3><p>Discover which skills will be most in-demand in your field over the next 5 years.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner" aria-labelledby="cta-heading">
+    <div class="cta-orb" aria-hidden="true"></div>
+    <div class="section-inner">
+      <div class="section-head center fade-in">
+        <h2 class="section-title" id="cta-heading">Ready to Find Your <span class="gradient-text">Path?</span></h2>
+        <p class="section-sub">Join thousands of students and job seekers who've already taken the first step.</p>
+        <button class="btn-primary btn-large" onclick="showPage('page-auth')" style="margin-top:8px;">
+          Start for Free — It's Quick
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="main-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo footer-logo">Pathfinder<span>AI</span></div>
+        <p class="footer-tagline">Guiding careers with the power of artificial intelligence. Your next step starts here.</p>
+        <div class="footer-social">
+          <a href="mailto:maroofabbx@gmail.com" class="social-link" title="Email us" aria-label="Email us">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#features-sec" onclick="smoothScroll('features-sec');return false;">Features</a></li>
+            <li><a href="#how-it-works-sec" onclick="smoothScroll('how-it-works-sec');return false;">How It Works</a></li>
+            <li><a href="#reasons-sec" onclick="smoothScroll('reasons-sec');return false;">Why Us</a></li>
+            <li><a href="#" onclick="showPage('page-auth');return false;">Get Started</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>For You</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('page-auth');return false;">Students</a></li>
+            <li><a href="#" onclick="showPage('page-auth');return false;">Job Seekers</a></li>
+            <li><a href="#features-sec" onclick="smoothScroll('features-sec');return false;">Career Paths</a></li>
+            <li><a href="#" onclick="showPage('page-auth');return false;">AI Assistant</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:maroofabbx@gmail.com">maroofabbx@gmail.com</a></li>
+            <li><span class="footer-muted">Support available</span></li>
+            <li><span class="footer-muted">Mon–Fri, 9am–6pm</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Pathfinder-AI. All rights reserved.</p>
+      <p class="footer-dev">Crafted by <strong>Maroof Abbas &amp; Umair</strong></p>
+    </div>
+  </footer>
+</div><!-- /page-home -->
+
+<!-- ══════════════════════════════════════════
+     PAGE: AUTH
+══════════════════════════════════════════ -->
+<div id="page-auth" class="page">
+  <div class="auth-bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+  <div class="auth-wrapper">
+    <div class="auth-box">
+      <div class="auth-header">
+        <a href="#" class="nav-logo auth-logo" onclick="showPage('page-home');return false;" aria-label="Go to home">Pathfinder<span>AI</span></a>
+        <p class="auth-tagline">Your AI-powered career journey starts here</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Authentication options">
+        <button class="auth-tab active" id="tab-login" role="tab" aria-selected="true" aria-controls="login-form" onclick="switchAuthTab('login')">Login</button>
+        <button class="auth-tab" id="tab-signup" role="tab" aria-selected="false" aria-controls="signup-form" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <div id="auth-alert" class="auth-alert hidden" role="alert" aria-live="polite"></div>
+
+      <!-- LOGIN FORM -->
+      <form id="login-form" class="auth-form" onsubmit="doLogin(event)" novalidate aria-label="Login form">
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email" required aria-required="true"/>
+          <span class="field-error" id="login-email-err" role="alert"></span>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="input-eye-wrap">
+            <input type="password" id="login-password" placeholder="Your password" autocomplete="current-password" required aria-required="true"/>
+            <button type="button" class="eye-btn" onclick="togglePass('login-password',this)" aria-label="Toggle password visibility" tabindex="-1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="eye-icon eye-open" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="eye-icon eye-closed hidden" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+          <span class="field-error" id="login-pass-err" role="alert"></span>
+        </div>
+        <button type="submit" class="btn-auth" id="login-submit-btn">
+          <span class="btn-text">Login to Dashboard →</span>
+          <span class="btn-spinner hidden" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <!-- SIGNUP FORM -->
+      <form id="signup-form" class="auth-form hidden" onsubmit="doSignup(event)" novalidate aria-label="Sign up form">
+        <div class="form-group">
+          <label for="signup-name">Full Name</label>
+          <input type="text" id="signup-name" placeholder="Your full name" autocomplete="name" required aria-required="true"/>
+          <span class="field-error" id="signup-name-err" role="alert"></span>
+        </div>
+        <div class="form-group">
+          <label for="signup-email">Email Address</label>
+          <input type="email" id="signup-email" placeholder="you@example.com" autocomplete="email" required aria-required="true"/>
+          <span class="field-error" id="signup-email-err" role="alert"></span>
+        </div>
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <div class="input-eye-wrap">
+            <input type="password" id="signup-password" placeholder="Min. 6 characters" autocomplete="new-password" required aria-required="true"/>
+            <button type="button" class="eye-btn" onclick="togglePass('signup-password',this)" aria-label="Toggle password visibility" tabindex="-1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="eye-icon eye-open" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="eye-icon eye-closed hidden" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+          <div class="password-strength" id="pw-strength" aria-live="polite">
+            <div class="pw-track"><div class="pw-fill" id="pw-fill"></div></div>
+            <span class="pw-label" id="pw-label"></span>
+          </div>
+          <span class="field-error" id="signup-pass-err" role="alert"></span>
+        </div>
+        <button type="submit" class="btn-auth" id="signup-submit-btn">
+          <span class="btn-text">Create Account →</span>
+          <span class="btn-spinner hidden" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <button class="back-link" onclick="showPage('page-home')" aria-label="Back to home page">← Back to Home</button>
+    </div>
+  </div>
+</div><!-- /page-auth -->
+
+<!-- ══════════════════════════════════════════
+     PAGE: ONBOARDING
+══════════════════════════════════════════ -->
+<div id="page-onboarding" class="page">
+  <div class="auth-bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+  <div class="onboard-shell">
+    <div class="onboard-box">
+      <div class="pf-progress-wrap" role="progressbar" aria-label="Onboarding progress" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+        <div class="pf-progress-bar" id="pf-progress"></div>
+      </div>
+      <div class="pf-back-row">
+        <button class="back-link inline hidden" id="onboarding-back-btn" onclick="goBackOnboarding()" aria-label="Go back to role selection">← Back</button>
+        <span id="pf-step-indicator" class="step-indicator" aria-live="polite">Step 1 of 2</span>
+      </div>
+
+      <div class="nav-logo onboard-logo">Pathfinder<span>AI</span></div>
+
+      <!-- STEP 1: Role -->
+      <div id="onboarding-step-role" class="onboarding-step" role="main" aria-label="Role selection step">
+        <div class="role-header">
+          <div class="section-label center">Welcome aboard!</div>
+          <h2 class="role-title">Who are you?</h2>
+          <p class="role-sub">Choose your path so we can personalize every part of your experience.</p>
+        </div>
+        <div class="role-cards" role="list">
+          <div class="role-card role-student" role="listitem" onclick="selectRole('student')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')selectRole('student')" aria-label="Choose Student role">
+            <div class="role-card-icon" aria-hidden="true">🎓</div>
+            <h3>Student</h3>
+            <p>I'm exploring career options, want to discover degrees, and need guidance on my future path.</p>
+            <div class="role-card-features">
+              <span>✓ Career Recommendations</span>
+              <span>✓ Degree Suggestions</span>
+              <span>✓ University Finder</span>
+              <span>✓ AI Guidance</span>
+            </div>
+            <div class="role-card-cta">Choose Student →</div>
+          </div>
+          <div class="role-card role-jobseeker" role="listitem" onclick="selectRole('jobseeker')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')selectRole('jobseeker')" aria-label="Choose Job Seeker role">
+            <div class="role-card-icon" aria-hidden="true">💼</div>
+            <h3>Job Seeker</h3>
+            <p>I'm actively looking for opportunities and need smart matching to find the right role fast.</p>
+            <div class="role-card-features">
+              <span>✓ Smart Job Matching</span>
+              <span>✓ LinkedIn Jobs</span>
+              <span>✓ Remote Opportunities</span>
+              <span>✓ AI Assistance</span>
+            </div>
+            <div class="role-card-cta">Choose Job Seeker →</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Profile form -->
+      <div id="onboarding-step-profile" class="onboarding-step hidden" aria-label="Profile setup step">
+        <h2 id="pf-title">Complete Your Profile</h2>
+        <p id="pf-subtitle" class="pf-sub">Help us personalize your dashboard experience</p>
+        <form id="pf-form" onsubmit="saveProfile(event)" novalidate aria-label="Profile setup form">
+          <div id="pf-fields"></div>
+          <button type="submit" class="btn-auth" id="pf-submit">
+            <span class="btn-text">Launch My Dashboard →</span>
+            <span class="btn-spinner hidden" aria-hidden="true"></span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-onboarding -->
+
+<!-- ══════════════════════════════════════════
+     PAGE: DASHBOARD
+══════════════════════════════════════════ -->
+<div id="page-dashboard" class="page" aria-label="Dashboard">
+  <button class="hamburger sidebar-hamburger" id="sidebar-hamburger" onclick="toggleSidebar()" aria-label="Toggle sidebar" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="dash-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Dashboard navigation">
+      <div class="sidebar-top">
+        <div class="nav-logo sidebar-logo">Pathfinder<span>AI</span></div>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav-items" aria-label="Dashboard sections"></nav>
+      <div class="sidebar-bottom">
+        <!-- User info with dropdown -->
+        <div class="sidebar-user-wrap" id="sidebar-user-wrap">
+          <button class="sidebar-user" id="sidebar-user-info" onclick="toggleProfileDropdown()" aria-haspopup="true" aria-expanded="false" aria-label="User menu">
+            <div class="user-av" id="user-av-initial" aria-hidden="true">?</div>
+            <div class="user-meta">
+              <div class="user-name" id="user-display-name">User</div>
+              <div class="user-role-tag" id="user-role-tag">—</div>
+            </div>
+            <svg class="dropdown-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <!-- Dropdown -->
+          <div class="profile-dropdown hidden" id="profile-dropdown" role="menu" aria-label="Profile options">
+            <button class="pd-item" role="menuitem" onclick="loadDashSection('profile');toggleProfileDropdown()">
+              <span aria-hidden="true">👤</span> My Profile
+            </button>
+            <button class="pd-item" role="menuitem" onclick="editProfile();toggleProfileDropdown()">
+              <span aria-hidden="true">✏️</span> Edit Profile
+            </button>
+            <div class="pd-divider" aria-hidden="true"></div>
+            <button class="pd-item pd-logout" role="menuitem" onclick="doLogout()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dash-main" id="dash-main" role="main">
+      <div class="dash-topbar">
+        <div class="dash-topbar-left">
+          <h1 class="dash-page-title" id="dash-page-title">Dashboard</h1>
+          <p class="dash-page-sub" id="dash-page-sub">Loading...</p>
+        </div>
+        <div class="dash-topbar-right">
+          <div class="topbar-search" id="topbar-search" style="display:none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="topbar-search-input" placeholder="Search..." aria-label="Search"/>
+          </div>
+          <button class="btn-topbar-logout" onclick="doLogout()" aria-label="Logout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Logout
+          </button>
+        </div>
+      </div>
+      <div id="dash-content-area" aria-live="polite"></div>
+    </main>
+  </div>
+</div><!-- /page-dashboard -->
+
+<!-- Sidebar overlay for mobile -->
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()" aria-hidden="true"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
